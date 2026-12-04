@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  
+  <meta charset="utf-8">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0" theme-name="Stellar" theme-version="2.0.0">
+  
+  
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta http-equiv="x-dns-prefetch-control" content="on">
+  
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+  <meta name="theme-color" content="#f9fafb">
+  <title data-stellar-page-meta="">用 Android 手机搭建 Hexo 博客 - 甜酱</title>
+  <script data-stellar-script="core">
+    (function () {
+      var key = 'stellar:v2:leftbar-state';
+      var fallback = "expanded";
+      try {
+        var value = localStorage.getItem(key);
+        document.documentElement.dataset.leftbarState = value === 'collapsed' || value === 'expanded' ? value : fallback;
+      } catch (error) {
+        document.documentElement.dataset.leftbarState = fallback;
+      }
+    })();
+  </script>
+
+  <meta name="description" content="在 Android 手机上用 Termux 搭建一个 Stellar 主题的 Hexo 博客并发布到 Github Page 和 Netlify。" data-stellar-page-meta="">
+<meta property="og:type" content="article" data-stellar-page-meta="">
+<meta property="og:title" content="用 Android 手机搭建 Hexo 博客" data-stellar-page-meta="">
+<meta property="og:url" content="http://localhost:4000/posts/start-a-hexo-blog-on-android/" data-stellar-page-meta="">
+<meta property="og:site_name" content="甜酱" data-stellar-page-meta="">
+<meta property="og:description" content="在 Android 手机上用 Termux 搭建一个 Stellar 主题的 Hexo 博客并发布到 Github Page 和 Netlify。" data-stellar-page-meta="">
+<meta property="og:locale" content="zh_CN" data-stellar-page-meta="">
+<meta property="article:author" content="sweet-sauce" data-stellar-page-meta="">
+<meta property="article:published_time" content="2026-12-03T16:00:00.000Z" data-stellar-page-meta="">
+<meta property="article:modified_time" content="2026-12-03T16:00:00.000Z" data-stellar-page-meta="">
+<meta property="article:tag" content="Hexo" data-stellar-page-meta="">
+<meta property="article:tag" content="Stellar" data-stellar-page-meta="">
+<meta property="article:tag" content="Termux" data-stellar-page-meta="">
+<meta name="twitter:card" content="summary" data-stellar-page-meta=""><meta name="twitter:title" content="用 Android 手机搭建 Hexo 博客" data-stellar-page-meta="">
+  
+  
+  <meta name="keywords" content="Termux,Hexo,Stellar" data-stellar-page-meta="">
+
+  <!-- feed -->
+  
+
+  <link rel="preload" href="/css/main.css?v=2.0.0" as="style">
+  <link rel="stylesheet" href="/css/main.css?v=2.0.0">
+  <style>:root{--text-loading:"正在加载";--text-loading-error:"加载失败，请稍后重试。"}</style>
+
+
+  
+
+  
+
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"sweet-sauce","sameAs":[]},"dateCreated":"2026-12-03T16:00:00+00:00","dateModified":"2026-12-03T16:00:00+00:00","datePublished":"2026-12-03T16:00:00+00:00","description":"记录一下我在 Android 手机上用 Termux 搭建一个 Stellar 主题的 Hexo 博客并发布到 Github Page 和 Netlify 的过程。","headline":"用 Android 手机搭建 Hexo 博客","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/posts/start-a-hexo-blog-on-android/"},"publisher":{"@type":"Organization","name":"sweet-sauce","sameAs":[]},"url":"http://localhost:4000/posts/start-a-hexo-blog-on-android/","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"],"keywords":"Termux, Hexo, Stellar","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"}</script>
+  
+
+  <link rel="stylesheet" href="/css/stellar-icons.css?v=7c185ad1a9a79674">
+  <link rel="preload" as="script" href="/js/stellar-icons.js?v=39c6ac17e854ffe2">
+  
+  
+</head>
+<body data-page-type="content" data-page-layout="post" data-article-style="tech"><div data-stellar-runtime-region="" id="site-cover" class="site-cover"></div><div class="site-shell" id="start" data-regions="leftbar rightbar"><div class="site-workspace">
+<aside data-stellar-runtime-region="" id="leftbar-region" class="site-region site-region--leftbar" data-region="leftbar" aria-label="Leftbar"><div class="site-region__surface ui-surface"><div class="site-region__decoration" aria-hidden="true"></div><div class="site-region__viewport"><header class="site-region__header site-region__zone site-region__zone--top">
+    <div class="widget-instance widget-instance--brand" data-widget-id="leftbar:fixed:brand" data-presentation="leftbar" data-leftbar-rail="">
+<header class="brand-header brand-header--regular brand-header--site"><div class="brand-wrap"><a class="brand-image brand-image--avatar" href="/"><img no-lazy="" src="/assets/profile.webp" alt="" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></a><a class="brand-title" href="/"><div class="brand-name">甜酱</div><div class="brand-tagline cap">儿时的梦想发了酵，弥散着浓郁的甜香</div></a></div><div class="brand-search">
+
+<div class="ui-collection" data-layout="list" data-variant="nav" data-density="auto">
+  
+    
+<button class="ui-collection__item ui-interactive card-hover card-hover--spotlight search-trigger has-hover-surface" type="button" title="搜索" aria-label="搜索" data-shell-action="open-search" data-search-instance="leftbar-brand-search" data-search-domain="blog" data-search-domain-label="博客" data-search-domain-blog="true">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"></path><circle cx="14" cy="11" r="4"></circle></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">搜索</span>
+      
+      
+    </span>
+  
+  <kbd class="search-shortcut" aria-hidden="true">⌘K</kbd>
+
+  
+</button>
+
+  
+</div>
+
+
+</div></header>
+</div>
+  </header>
+  <div class="site-region__body site-region__zone site-region__zone--body">
+    <div class="widget-instance widget-instance--menu" data-widget-id="leftbar:fixed:menu" data-presentation="leftbar" data-leftbar-rail="">
+
+
+<nav class="menu dis-select">
+<div class="ui-collection" data-layout="list" data-variant="nav" data-density="auto">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-active" href="/" title="文章" aria-current="page">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5.879 2.879C5 3.757 5 5.172 5 8v8c0 2.828 0 4.243.879 5.121C6.757 22 8.172 22 11 22h2c2.828 0 4.243 0 5.121-.879C19 20.243 19 18.828 19 16V8c0-2.828 0-4.243-.879-5.121C17.243 2 15.828 2 13 2h-2c-2.828 0-4.243 0-5.121.879M8.25 17a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75M9 12.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zM8.25 9A.75.75 0 0 1 9 8.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 9" clip-rule="evenodd"></path><path fill="currentColor" d="M5.235 4.058C5 4.941 5 6.177 5 8v8c0 1.823 0 3.058.235 3.942L5 19.924c-.975-.096-1.631-.313-2.121-.803C2 18.243 2 16.828 2 14v-4c0-2.829 0-4.243.879-5.121c.49-.49 1.146-.707 2.121-.803zm13.53 15.884C19 19.058 19 17.822 19 16V8c0-1.823 0-3.059-.235-3.942l.235.018c.975.096 1.631.313 2.121.803C22 5.757 22 7.17 22 9.999v4c0 2.83 0 4.243-.879 5.122c-.49.49-1.146.707-2.121.803z" opacity=".5"></path></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">文章</span>
+      
+      
+    </span>
+  
+  
+  <span class="ui-collection__indicator"></span>
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/about/" title="关于">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20" opacity=".5"></path><path d="M12 6a3 3 0 1 0 0 6a3 3 0 0 0 0-6m0 7.5c-3.04 0-5.5 1.57-5.5 3.5c0 .65.28 1.26.77 1.77A7.96 7.96 0 0 0 12 20.5a7.96 7.96 0 0 0 4.73-1.73c.49-.51.77-1.12.77-1.77c0-1.93-2.46-3.5-5.5-3.5"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">关于</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div>
+
+</nav>
+
+</div>
+    <div class="widgets widget-stack widget-stack--leftbar widget-stack--body"><div class="widget-instance widget-instance--recent" data-widget-id="leftbar:1:recent" data-presentation="leftbar">
+
+<widget class="widget-wrapper slide-up recent-widget">
+  
+    <div class="widget-header dis-select">
+      <span class="name">最近更新</span>
+      
+    </div>
+  
+  <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/posts/start-a-hexo-blog-on-android/" title="用 Android 手机搭建 Hexo 博客" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">用</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">用 Android 手机搭建 Hexo 博客</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div></div>
+  
+</widget>
+
+
+</div></div>
+  </div>
+  <footer class="site-region__footer">
+    
+    <div class="site-region__system ui-collection" data-layout="inline" data-variant="nav" data-density="compact">
+      <div class="site-region__settings"><div class="widget-instance widget-instance--settings" data-widget-id="leftbar:fixed:settings" data-presentation="leftbar" data-leftbar-rail="">
+<a class="settings-widget ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/settings/" data-profile-provider="" data-profile-identity-enabled="false" data-profile-fallback-avatar="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/3442075.svg" data-settings-placement="leftbar" data-settings-label="设置" aria-label="设置" title="设置">
+  <span class="settings-widget__avatar" aria-hidden="true">
+    <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.4277 2C11.3139 2 10.2995 2.6007 8.27081 3.80211L7.58466 4.20846C5.55594 5.40987 4.54158 6.01057 3.98466 7C3.42773 7.98943 3.42773 9.19084 3.42773 11.5937V12.4063C3.42773 14.8092 3.42773 16.0106 3.98466 17C4.54158 17.9894 5.55594 18.5901 7.58466 19.7915L8.27081 20.1979C10.2995 21.3993 11.3139 22 12.4277 22C13.5416 22 14.5559 21.3993 16.5847 20.1979L17.2708 19.7915C19.2995 18.5901 20.3139 17.9894 20.8708 17C21.4277 16.0106 21.4277 14.8092 21.4277 12.4063V11.5937C21.4277 9.19084 21.4277 7.98943 20.8708 7C20.3139 6.01057 19.2995 5.40987 17.2708 4.20846L16.5847 3.80211C14.5559 2.6007 13.5416 2 12.4277 2Z" clip-rule="evenodd" opacity=".5"></path><path d="M12.4277 8.25C10.3567 8.25 8.67773 9.92893 8.67773 12C8.67773 14.0711 10.3567 15.75 12.4277 15.75C14.4988 15.75 16.1777 14.0711 16.1777 12C16.1777 9.92893 14.4988 8.25 12.4277 8.25Z"></path></g></svg></span>
+  </span>
+  <span class="settings-widget__name ui-collection__title">设置</span>
+</a>
+</div></div>
+      <button type="button" class="leftbar-state-toggle ui-collection__item ui-interactive card-hover card-hover--spotlight is-icon-only" aria-label="Collapse leftbar" aria-expanded="true" data-shell-action="toggle-leftbar"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.172 4.172C2 5.343 2 7.229 2 11v2c0 3.771 0 5.657 1.172 6.828S6.229 21 10 21h5V3h-5C6.229 3 4.343 3 3.172 4.172" clip-rule="evenodd" opacity=".5"></path><path fill="currentColor" d="M5.5 9.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zm1 4a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5zM22 13v-2c0-3.771 0-5.657-1.172-6.828c-.974-.975-3.192-1.139-5.828-1.166v17.988c2.636-.027 4.854-.191 5.828-1.166C22 18.657 22 16.771 22 13"></path></svg></span></button>
+    </div>
+  </footer></div></div></aside>
+<main data-stellar-runtime-region="" class="site-main" id="main">
+
+
+<div class="article-banner-wrap slide-up"><div class="article banner top">
+  <div class="content">
+    
+    <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
+<span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E5%BC%80%E5%8F%91/">开发</a>
+</div><div class="right"><span class="cap reading">2450 字 · 预计阅读 9 分钟</span></div></div><div class="meta-row">
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-12-03T16:00:00.000Z">2026-12-04</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-03T16:00:00.000Z">2026-12-04</time></span></div>
+</div></div>
+    
+    <div class="bottom only-title">
+      
+      <div class="text-area">
+        <h1 class="text title"><span>用 Android 手机搭建 Hexo 博客</span></h1>
+        
+      </div>
+    </div>
+    
+  </div>
+  </div></div>
+<article class="md-text content slide-up"><p>记录一下我在 Android 手机上用 Termux 搭建一个 Stellar 主题的 Hexo 博客并发布到 Github Page 和 Netlify 的过程。</p>
+<span id="more"></span>
+
+<p>使用的设备是小米12X，系统是 HyperOS，Android 版本是 13 。</p>
+<h2 id="部署-Termux"><a href="#部署-Termux" class="headerlink" title="部署 Termux" data-stellar-navigation=""></a>部署 Termux</h2><p>Hexo 是基于 Node.js 的静态博客框架，因此我先通过 Termux 应用在手机上安装 nodejs。</p>
+<div class="tag-plugin colorful note" color="cyan"><div class="title">关于&nbsp;Termux</div><div class="body"><p>Termux 是一个适用于 Android 的终端模拟器，其环境类似于 Linux 环境，无需 Root 即可使用。</p></div></div>
+
+<p>我是通过 <a target="_blank" rel="noopener" href="https://github.com/termux/termux-app/releases" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Github release</a> 下载的 Termux 最新版 apk 安装包，版本是 v0.119.0-beta.3。下载完成后直接点击安装，过程和普通应用没有区别。</p>
+<p>打开安装好的应用，Termux 先申请了通知权限，允许。然后就直接进入终端界面，显示欢迎语和命令提示符：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight text"><figcaption><span>终端</span></figcaption><table><tbody><tr><td class="code"><pre><span class="line">Welcome to Termux!</span><br><span class="line"></span><br><span class="line">Docs:       https://termux.dev/docs</span><br><span class="line">Donate:     https://termux.dev/donate</span><br><span class="line">Community:  https://termux.dev/community</span><br><span class="line"></span><br><span class="line">Working with packages:</span><br><span class="line"></span><br><span class="line"> - Search:  pkg search &lt;query&gt;</span><br><span class="line"> - Install: pkg install &lt;package&gt;</span><br><span class="line"> - Upgrade: pkg upgrade</span><br><span class="line"></span><br><span class="line">Subscribing to additional repositories:</span><br><span class="line"></span><br><span class="line"> - Root:    pkg install root-repo</span><br><span class="line"> - X11:     pkg install x11-repo</span><br><span class="line"></span><br><span class="line">For fixing any repository issues,</span><br><span class="line">try 'termux-change-repo' command.</span><br><span class="line"></span><br><span class="line">Report issues at https://termux.dev/issues</span><br><span class="line">~ $</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>按照过往使用 Linux 的经验，我先更换了国内镜像源，直接用 Termux 自带的换源命令完成：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">termux-change-repo</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>执行后出现了 Mirror group 和 Single mirror 两个选项。</p>
+<p>Mirror group 可以在 Chinese mainland 地区内的所有镜像源中自动测速择优，但测速本身就需要好几秒，后续 update 时还会反复测，个人感觉没有必要。</p>
+<p>Single mirror 可以直接选择一个镜像源，有很多国内的镜像站可以选，我直接选了 ustc。</p>
+<p>选完后，Termux 自动更新了一次索引，并提示有几十个软件包可以 upgrade。我直接做了一次升级，整体跟 Linux 没什么区别：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">pkg upgrade</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>首次 upgrade 的过程中出现了几个配置文件冲突的提示：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight text"><figcaption><span>终端</span></figcaption><table><tbody><tr><td class="code"><pre><span class="line">Configuration file '/data/data/com.termux/files/usr/etc/tls/openssl.cnf'</span><br><span class="line"> ==&gt; File on system created by you or by a script.</span><br><span class="line"> ==&gt; File also in package provided by package maintainer.</span><br><span class="line">   What would you like to do about it ?  Your options are:</span><br><span class="line">    Y or I  : install the package maintainer's version</span><br><span class="line">    N or O  : keep your currently-installed version</span><br><span class="line">      D     : show the differences between the versions</span><br><span class="line">      Z     : start a shell to examine the situation</span><br><span class="line"> The default action is to keep your current version.</span><br><span class="line">*** openssl.cnf (Y/I/N/O/D/Z) [default=N] ?</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>考虑到当前基本都还是默认配置，我全都选了 Y。后来发现 sources.list 文件也被覆盖了，需要重新换源。除此之外暂未发现其他问题。</p>
+<p>使用中发现 Termux 在命令行为空时按退格键必定会触发手机振动。我上网搜了一下，参考<a target="_blank" rel="noopener" href="https://wiki.termux.com/wiki/Terminal_Settings" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>官方 Wiki</a> 设置了忽略 bell-character：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">nano ~/.termux/termux.properties</span><br></pre></td></tr></tbody></table></figure><figure class="highlight properties"><figcaption><span>~/.termux/termux.properties</span></figcaption><table><tbody><tr><td class="code"><pre><span class="line"><span class="comment">### Ignore bell character</span></span><br><span class="line"><span class="attr">bell-character</span> = <span class="string">ignore</span></span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>保存，退出 Termux 再启动，按退格键，不振了。</p>
+<p>最后，我根据个人习惯，使用<a target="_blank" rel="noopener" href="https://wiki.termux.com/wiki/Backing_up_Termux" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>官方 Wiki</a> 提供的方法做了个备份，后续万一折腾坏了方便还原。</p>
+<p>首先授权 Termux 访问手机储存：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">termux-setup-storage</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>执行后 Termux 申请了访问设备文件的权限，允许。然后我在下载文件夹中新建了 termux-backup 文件夹，将备份文件保存在里面：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> /sdcard/download/termux-backup</span><br></pre></td></tr></tbody></table></figure><figure class="highlight bash"><figcaption><span>备份</span></figcaption><table><tbody><tr><td class="code"><pre><span class="line">tar -zcf /sdcard/download/termux-backup/clean.tar.gz -C /data/data/com.termux/files ./home ./usr</span><br></pre></td></tr></tbody></table></figure><figure class="highlight bash"><figcaption><span>还原</span></figcaption><table><tbody><tr><td class="code"><pre><span class="line">tar -zxf /sdcard/download/termux-backup/clean.tar.gz -C* /data/data/com.termux/files --recursive-unlink --preserve-permissions</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<h2 id="创建博客"><a href="#创建博客" class="headerlink" title="创建博客" data-stellar-navigation=""></a>创建博客</h2><p>Stellar 主题提供了从蓝图安装的脚本，直接用脚本就可以创建了一套已经配置好的独立站点，非常方便。</p>
+<p>Stellar v2 需要 Node.js 22 或更高版本，所以我先安装了 nodejs：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">pkg install nodejs</span><br><span class="line">node -v</span><br></pre></td></tr></tbody></table></figure><figure class="highlight text"><figcaption><span>终端</span></figcaption><table><tbody><tr><td class="code"><pre><span class="line">v26.13.1</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>安装成功后，我也顺便换了国内镜像源：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">npm config <span class="built_in">set</span> registry https://registry.npmmirror.com</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>然后，我直接用 Stellar 文档中提供的从蓝图安装脚本来创建新站点，并选择了 Minimal 蓝图：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">sh -c <span class="string">"<span class="subst">$(curl -fsSL https://github.com/xaoxuu/hexo-theme-stellar-examples/raw/main/install.sh)</span>"</span></span><br></pre></td></tr></tbody></table></figure><figure class="highlight text"><figcaption><span>终端</span></figcaption><table><tbody><tr><td class="code"><pre><span class="line">欢迎使用 Stellar</span><br><span class="line"></span><br><span class="line">  1. 创建新站点</span><br><span class="line">  2. 安装示例依赖</span><br><span class="line">  3. 预览本地示例</span><br><span class="line">  4. 清除示例缓存</span><br><span class="line"></span><br><span class="line">请选择操作: 1</span><br><span class="line">版本 [2.0.x]:</span><br><span class="line"></span><br><span class="line">可用 Blueprint：</span><br><span class="line"></span><br><span class="line">  1. Flat</span><br><span class="line">     留一处安静的写作空间，适合长文、随笔与低干扰阅读。</span><br><span class="line">  2. Minimal</span><br><span class="line">     极简侧栏写作博客，适合安静地写长文与笔记。</span><br><span class="line">  3. Glass</span><br><span class="line">     内容聚合型知识博客，展示专题、标签与系统化整理方式 。</span><br><span class="line">  4. Flat</span><br><span class="line">     单项目 Wiki 文档站，展示从安装到配置的完整文档旅程 。</span><br><span class="line">  5. Card</span><br><span class="line">     笔记优先的个人笔记本，用笔记本与标签整理零散想法。</span><br><span class="line">选择 Blueprint: 2</span><br><span class="line">项目目录 [stellar-minimalblog]: blog</span><br><span class="line">创建后安装依赖？(y/n): y</span><br><span class="line"></span><br><span class="line">创建计划：</span><br><span class="line">  Blueprint  minimalblog</span><br><span class="line">  外观       Minimal</span><br><span class="line">  版本       2.0.x</span><br><span class="line">  目标       /data/data/com.termux/files/home/blog</span><br><span class="line">  安装依赖   是</span><br><span class="line">开始创建？(y/n): y</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>执行完成后，我看到当前目录下已经多了 blog 这个项目目录，还有几个 install scripts blocked 的警告。我直接按照提示 approve 后就没再警告了：</p>
+ <div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight text"><figcaption><span>终端</span></figcaption><table><tbody><tr><td class="code"><pre><span class="line">npm warn install-scripts 5 packages had install scripts blocked because they are not covered by allowScripts:</span><br><span class="line">npm warn install-scripts   hexo-util@3.3.0 (postinstall: npm run build:highlight)</span><br><span class="line">npm warn install-scripts   sharp@0.34.5 (install: node install/check.js || npm run build)</span><br><span class="line">npm warn install-scripts   hexo-util@4.0.0 (postinstall: npm run build:highlight)</span><br><span class="line">npm warn install-scripts   hexo-util@3.3.0 (postinstall: npm run build:highlight)</span><br><span class="line">npm warn install-scripts   hexo-util@3.3.0 (postinstall: npm run build:highlight)</span><br><span class="line">npm warn install-scripts</span><br><span class="line">npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve &lt;pkg&gt;` to allow.</span><br></pre></td></tr></tbody></table></figure><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line"><span class="built_in">cd</span> blog</span><br><span class="line">npm install-scripts approve hexo-util</span><br><span class="line">npm install-scripts approve sharp</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>接下来我尝试通过 hexo server 在本地部署新建的站点。能跑，但网络图片处理失败，看提示是因为 sharp 没办法直接在 android-arm64 环境使用：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">npm run server</span><br></pre></td></tr></tbody></table></figure><figure class="highlight text"><figcaption><span>终端</span></figcaption><table><tbody><tr><td class="code"><pre><span class="line">Could not load the "sharp" module using the android-arm64 runtime</span><br><span class="line">Possible solutions:</span><br><span class="line">- Manually install libvips &gt;= 8.17.3</span><br><span class="line">- Add experimental WebAssembly-based dependencies:</span><br><span class="line">    npm install --cpu=wasm32 sharp</span><br><span class="line">    npm install @img/sharp-wasm32</span><br><span class="line">- Consult the installation documentation:</span><br><span class="line">    See https://sharp.pixelplumbing.com/install</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>我直接按照提示安装了 wasm32 版本，清除缓存后重试，图片就能正常处理了：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">npm install --cpu=wasm32 sharp</span><br><span class="line">npm install @img/sharp-wasm32</span><br><span class="line">npm run clean</span><br><span class="line"><span class="built_in">rm</span> -rf <span class="built_in">source</span>/_data/caches/</span><br><span class="line">npm run server</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>然后我让 Termux 保留在后台，用手机浏览器访问 <a href="http://localhost:4000/" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>http://localhost:4000/</a> ，可以正常打开新建的站点。尝试点击了各个页面和功能，暂未发现问题，网络图片也能正常显示。</p>
+<p>最后，我再尝试生成静态页面。一次过，没有报错。</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">npm run build</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>我用 MT 管理器预览生成的 index.html，可以正常打开新建的站点。也尝试点击了各个页面和功能，同样暂未发现问题。</p>
+<h2 id="发布到-Github-Page"><a href="#发布到-Github-Page" class="headerlink" title="发布到 Github Page" data-stellar-navigation=""></a>发布到 Github Page</h2><p>我的整体思路是利用 Github Actions，在 push 到源码仓库时触发 npm run build，再把生成的 public 文件夹中的静态网站 push 到 page 仓库。</p>
+<p>我首先在 Github 上创建了两个仓库，一个私有的源码仓库，一个公开的 page 仓库。其中 page 仓库以 sweet-sauce.github.io 命名，这样后续可以直接用 sweet-sauce.github.io 作为域名。</p>
+<p>然后我在项目文件夹里新建了 .github/workflows/deploy.yml 文件，实现自动推送。具体代码借助了 Deepseek：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> .github</span><br><span class="line"><span class="built_in">mkdir</span> .github/workflows</span><br><span class="line">nano .github/workflows/deploy.yml</span><br></pre></td></tr></tbody></table></figure><figure class="highlight yaml"><figcaption><span>.github/workflows/deploy.yml</span></figcaption><table><tbody><tr><td class="code"><pre><span class="line"><span class="attr">name:</span> <span class="string">Deploy</span> <span class="string">Hexo</span> <span class="string">Blog</span> <span class="string">to</span> <span class="string">gh-page</span></span><br><span class="line"></span><br><span class="line"><span class="attr">on:</span></span><br><span class="line">  <span class="attr">push:</span></span><br><span class="line">    <span class="attr">branches:</span> [<span class="string">main</span>]</span><br><span class="line">  <span class="attr">workflow_dispatch:</span></span><br><span class="line"></span><br><span class="line"><span class="attr">jobs:</span></span><br><span class="line">  <span class="attr">build-and-deploy:</span></span><br><span class="line">    <span class="attr">runs-on:</span> <span class="string">ubuntu-latest</span></span><br><span class="line">    <span class="attr">steps:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">Checkout</span> <span class="string">source</span></span><br><span class="line">        <span class="attr">uses:</span> <span class="string">actions/checkout@v4</span></span><br><span class="line"></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">Setup</span> <span class="string">Node.js</span></span><br><span class="line">        <span class="attr">uses:</span> <span class="string">actions/setup-node@v4</span></span><br><span class="line">        <span class="attr">with:</span></span><br><span class="line">          <span class="attr">node-version:</span> <span class="number">26</span></span><br><span class="line">          <span class="attr">cache:</span> <span class="string">'npm'</span></span><br><span class="line"></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">Install</span> <span class="string">dependencies</span></span><br><span class="line">        <span class="attr">run:</span> <span class="string">npm</span> <span class="string">install</span></span><br><span class="line"></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">Generate</span> <span class="string">static</span> <span class="string">files</span></span><br><span class="line">        <span class="attr">run:</span> <span class="string">npm</span> <span class="string">run</span> <span class="string">build</span></span><br><span class="line"></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">Deploy</span> <span class="string">to</span> <span class="string">gh-page</span></span><br><span class="line">        <span class="attr">uses:</span> <span class="string">peaceiris/actions-gh-pages@v4</span></span><br><span class="line">        <span class="attr">with:</span></span><br><span class="line">          <span class="attr">deploy_key:</span> <span class="string">${{</span> <span class="string">secrets.DEPLOY_KEY</span> <span class="string">}}</span></span><br><span class="line">          <span class="attr">external_repository:</span> <span class="string">sweet-sauce/sweet-sauce.github.io</span></span><br><span class="line">          <span class="attr">publish_dir:</span> <span class="string">./public</span></span><br><span class="line">          <span class="attr">publish_branch:</span> <span class="string">main</span></span><br><span class="line">          <span class="attr">force_orphan:</span> <span class="literal">true</span></span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>其中 secrets.DEPLOY_KEY 是用来跨仓库 push 的秘钥对，我是直接在 Termux 中生成的：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">ssh-keygen -t ed25519 -f ~/hexo-deploy-key -N <span class="string">""</span> -C <span class="string">"hexo-deploy"</span></span><br><span class="line"><span class="built_in">cat</span> ~/hexo-deploy-key.pub</span><br><span class="line"><span class="built_in">cat</span> ~/hexo-deploy-key</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>我在源码仓库的 Settings → Secrets and variables → Actions → New repository secret 中，新增了名为 DEPLOY_KEY 的秘钥，内容是 hexo-deploy-key 文件中的全部内容。</p>
+<p>又在 page 仓库的 Settings → Deploy keys → Add deploy key 中新增了一个秘钥，内容是 hexo-deploy-key.pub 文件中的全部内容，并勾选了 Allow write access。</p>
+<p>最后再新建 .gitignore ，指定了 git 需要忽略的目录，主要是 node 的依赖包和 hexo 生成的非源码文件：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">nano .gitignore</span><br></pre></td></tr></tbody></table></figure><figure class="highlight plaintext"><figcaption><span>.gitignore</span></figcaption><table><tbody><tr><td class="code"><pre><span class="line">node_modules/</span><br><span class="line">public/</span><br><span class="line">source/_data/caches/</span><br><span class="line">db.json</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>尝试在 Termux 中安装 git ，将项目文件 push 到源码仓库：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">pkg install git</span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>过程涉及 git config/init/add/commit/branch/push 命令，和在其他系统中使用 CLI 没有区别，不记录。</p>
+<p>push 成功后，Github Actions 被正常触发，能正常跑，生成的静态页面也被 push 到了 page 仓库。用浏览器访问 sweet-sauce.github.io，跟本地部署的效果一致。</p>
+<h2 id="发布到-Netlify"><a href="#发布到-Netlify" class="headerlink" title="发布到 Netlify" data-stellar-navigation=""></a>发布到 Netlify</h2><p>由于静态文件已经直接放在了 page 仓库，所以发布到 Netlify 就非常方便了。登录 Netlify 后，我直接选择 Import from Git，然后连接到我的 Github ，授权后选择 page 仓库。</p>
+<p>接下来基本没有再改什么了：</p>
+<ul>
+<li>Builds with Plain HTML 保持默认，没改</li>
+<li>Address 是访问地址，改了一下</li>
+<li>Publishes 也保持默认的 Every push to main，相当于和 page 仓库同步更新。</li>
+</ul>
+<p>再点 Start building，就看到页面预览了。直接访问 Address 能看到我的站点，但底部有仅项目成员可见的提示。看了一下 Netlify 后台，发现项目还是 Private 状态。</p>
+<p>我又在 Manage - Who can see it 中，将 Project visibility 改成了 Customize this project’s visibility - Private - Applies to Previews only。再尝试访问 Address，仅项目成员可见的提示没了，但右下角多了个 Powered by Netlify 标识，挡住了站点在移动端下显示的抽屉按钮，还关不掉。又看了一下 Netlify 后台，发现隐藏标识是付费项目。</p>
+<p>尝试通过注入样式来隐藏这个标识，失败。只好退而求其次，尝试调高抽屉的位置：</p>
+<div class="tag-plugin colorful note" color="red" child="codeblock"><div class="body"><figure class="highlight yaml"><figcaption><span>_config.stellar.yml</span></figcaption><table><tbody><tr><td class="code"><pre><span class="line"><span class="attr">inject:</span></span><br><span class="line">  <span class="attr">body_end:</span> <span class="string">&lt;style&gt;.site-dock{bottom:4rem</span> <span class="type">!important;</span><span class="string">}&lt;/style&gt;</span></span><br></pre></td></tr></tbody></table></figure></div></div>
+
+<p>push 后再次访问 Address，修改正常生效，整体效果也还行，可以接受。</p>
+</article>
+<div class="article-tags slide-up"><a class="tag" href="/tags/Termux/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>Termux</a><a class="tag" href="/tags/Hexo/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>Hexo</a><a class="tag" href="/tags/Stellar/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>Stellar</a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="page-footer slide-up footnote"><hr><div class="sitemap" style="column-count:3;"><div class="sitemap-group"><span class="fs15">浏览</span><a href="/">最近文章</a><a href="/archives/">内容归档</a></div><div class="sitemap-group"><span class="fs15">分类</span><a href="/categories/">分类</a><a href="/tags/">标签</a></div><div class="sitemap-group"><span class="fs15">关于</span><a href="/about/">关于</a></div></div><div class="text"><p>本站由 <a href="/">sweet-sauce</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0">Stellar 2.0.0</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+</main>
+<aside data-stellar-runtime-region="" id="rightbar-region" class="site-region site-region--rightbar" data-region="rightbar" aria-label="Rightbar"><div class="site-region__surface ui-drawer-surface"><div class="site-region__viewport"><div class="widgets widget-stack widget-stack--rightbar widget-stack--rightbar"><div class="widget-instance widget-instance--toc" data-widget-id="rightbar:1:toc" data-presentation="rightbar">
+
+
+<widget class="widget-wrapper slide-up toc" id="data-toc" collapse="false">
+  
+    <div class="widget-header dis-select">
+      <span class="name">本文目录</span>
+      <button type="button" class="cap-action ui-interactive card-hover card-hover--spotlight" data-shell-action="toggle-toc" aria-label="Toggle table of contents" aria-pressed="false"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg></span></button>
+    </div>
+  
+  <div class="widget-body"><ol class="toc ui-collection-adapter"><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E9%83%A8%E7%BD%B2-Termux" data-stellar-navigation=""><span class="toc-text">部署 Termux</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%88%9B%E5%BB%BA%E5%8D%9A%E5%AE%A2" data-stellar-navigation=""><span class="toc-text">创建博客</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%8F%91%E5%B8%83%E5%88%B0-Github-Page" data-stellar-navigation=""><span class="toc-text">发布到 Github Page</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%8F%91%E5%B8%83%E5%88%B0-Netlify" data-stellar-navigation=""><span class="toc-text">发布到 Netlify</span></a></li></ol></div>
+  <div class="widget-footer"><a class="top ui-interactive" onclick="util.scrollTop()"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M20.536 3.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12s0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464" opacity=".5"></path><path fill="currentColor" d="M9.53 12.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 9.56z"></path><path fill="currentColor" d="M9.53 16.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 13.56z"></path></svg></span><span>回到顶部</span></a></div>
+</widget>
+
+
+</div></div></div></div></aside>
+</div><button type="button" class="site-scrim" data-shell-action="dismiss-drawer" aria-label="Close navigation" tabindex="-1"></button><div data-stellar-runtime-region="" class="site-dock" role="group" aria-label="Layout panels">
+  <button type="button" class="site-dock__button site-dock__button--rightbar ui-interactive" aria-label="Open rightbar" aria-controls="rightbar-region" aria-expanded="false" data-shell-action="toggle-rightbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg>
+  </button>
+  <button type="button" class="site-dock__button site-dock__button--leftbar ui-interactive" aria-label="Open leftbar" aria-controls="leftbar-region" aria-expanded="false" data-shell-action="toggle-leftbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"></path><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"></path></g></svg>
+  </button>
+</div>
+
+<dialog data-stellar-runtime-region="" class="search-dialog" id="site-search-dialog" aria-labelledby="site-search-title">
+  <div class="search-dialog__panel search-wrapper" id="site-search-wrapper" searching="false">
+    <div class="search-dialog__header">
+      <div class="search-form" role="search">
+        <span class="search-button" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"></path><circle cx="14" cy="11" r="4"></circle></g></svg></span>
+        <input type="search" class="search-input" id="site-search-input" aria-labelledby="site-search-title" placeholder="搜索">
+      </div>
+      <button type="button" class="search-dialog__close" data-shell-action="close-search" aria-label="关闭搜索">×</button>
+    </div>
+    
+      <div class="search-dialog__scope" role="radiogroup" aria-labelledby="site-search-title" hidden="">
+        <label class="search-dialog__scope-option" data-search-scope-option="all">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="all">
+          <span>全站</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="blog" hidden="">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="blog">
+          <span>博客</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="current" hidden="">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="current">
+          <span data-search-scope-current-label=""></span>
+        </label>
+      </div>
+    
+    <h2 class="search-dialog__title" id="site-search-title">站内搜索</h2>
+    <div class="search-result" id="site-search-result"></div>
+    <div class="search-no-result">没有找到内容！</div>
+  </div>
+</dialog>
+</div><div class="site-scripts">
+<script data-stellar-script="core" src="/js/stellar-icons.js?v=39c6ac17e854ffe2"></script>
+
+<script data-stellar-script="defines">
+  window.canonical = window.stellarClientData.canonical;
+  const ctx = window.stellarClientData.ctx;
+  window.canonical.param = {permalink: "http://localhost:4000/posts/start-a-hexo-blog-on-android/", checklink: ctx.services.video.js};
+  ctx.date_suffix = {"just":"刚刚","min":"分钟前","hour":"小时前","day":"天前"};
+  if (ctx.search) Object.assign(ctx.search, {"more":"更多","no_more":"没有更多了"});
+  const def = window.stellarClientData.def;
+  window.ctx = ctx;
+  window.def = def;
+</script>
+
+
+<!-- core: 迁移期 DOM/资源兼容工具；Extension 注册与生命周期由 ESM runtime 所有 -->
+<script data-stellar-script="core" src="/js/utils.js?v=2.0.0"></script>
+<script data-stellar-script="core" src="/js/main.js?v=2.0.0" defer=""></script>
+<script data-stellar-script="core" defer="" src="/js/profile.js?v=2.0.0"></script>
+
+
+
+
+
+<script data-stellar-script="core" type="application/json" id="stellar-runtime-config">{"version":1,"root":"/","policy":{"cache":{"enabled":true,"defaultTtl":3600,"ttl":{"giscus":600,"waline":600,"artalk":600,"memos":600,"memos-user":86400,"sites":86400,"friends":86400,"friends_and_posts":86400,"siteinfo":86400},"maxEntries":200},"request":{"retries":2,"timeoutMs":5000,"idleTimeoutMs":3000,"maxCacheEntryBytes":204800},"features":{"codeCopyToastMs":2500},"providers":{"linkPrefetch":"flying_pages","lightbox":"fancybox","diagrams":"mermaid"}},"extensions":[{"id":"pin-slider","module":"/js/runtime/extensions/pin-slider.js","scope":"region","when":{"selector":".pin-slider"},"config":{}},{"id":"page-controls","module":"/js/runtime/extensions/page-controls.js","scope":"region","when":{"always":true},"config":{"highlight":"/js/search/highlight.js","tagtree":"/js/tagtree.js"}},{"id":"partial-navigation","module":"/js/runtime/extensions/partial-navigation.js","scope":"document","when":{"always":true},"config":{}},{"id":"color-scheme-switch","module":"/js/runtime/extensions/color-scheme-switch.js","scope":"document","when":{"always":true},"config":{"messages":{"light":"切换到浅色模式","dark":"切换到深色模式","auto":"切换到跟随系统配色"}}},{"id":"search","module":"/js/runtime/extensions/search.js","scope":"document","when":{"selector":".search-input"},"config":{"provider":"local","options":{"scope":"all","includeContent":true,"cacheTtlSeconds":86400},"assets":{"client":null,"provider":"/js/search/local-search.js","shortcut":"/js/search/shortcut.js"}}},{"id":"hero-parallax","module":"/js/runtime/extensions/hero-parallax.js","scope":"region","when":{"selector":".wiki-hero"},"config":{}},{"id":"hero-effect","module":"/js/runtime/extensions/hero-effect.js","scope":"region","when":{"selector":"canvas[data-hero-effect]"},"config":{}},{"id":"lazy-loading","module":"/js/runtime/extensions/lazy-loading.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js"}},{"id":"deferred-icons","module":"/js/runtime/extensions/deferred-icons.js","scope":"region","when":{"selector":"svg.icon[data-icon]"},"config":{}},{"id":"dropdown","module":"/js/runtime/extensions/dropdown.js","scope":"region","when":{"selector":"details.dropdown"},"config":{}},{"id":"services","module":"/js/runtime/extensions/services.js","scope":"region","when":{"selector":"#artalk_container, #twikoo_container, #waline_container, .data-service, [class*='ds-'], a[cardlink], a[data-md-link][data-siteinfo-api], .site-card [data-siteinfo-api], .voice\u003eaudio, .video\u003evideo, .chat-file"},"config":{"marked":"https://gcore.jsdelivr.net/npm/marked@13.0/lib/marked.umd.min.js"}},{"id":"settings","module":"/js/runtime/extensions/settings.js","scope":"region","when":{"selector":".settings-page"},"config":{}},{"id":"link-prefetch","module":"/js/runtime/extensions/link-prefetch.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/flying-pages@2/flying-pages.min.js"}},{"id":"lightbox","module":"/js/runtime/extensions/lightbox.js","scope":"region","when":{"selector":"[data-fancybox]:not(.error), .with-fancybox, .ds-memos, .timenode p\u003eimg"},"config":{"enabled":true,"selector":".timenode p\u003eimg","assets":{"localCss":"/css/plugins/fancybox.css","js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"}}},{"id":"reveal","module":"/js/runtime/extensions/reveal.js","scope":"region","when":{"selector":".slide-up"},"config":{"enabled":true,"duration":800,"interval":200,"distance":8,"blur":4}},{"id":"code-copy","module":"/js/runtime/extensions/code-copy.js","scope":"region","when":{"selector":".code"},"config":{"assets":{"js":"/js/plugins/copycode.js"},"messages":{"label":"复制","copied":"复制成功","denied":"未获得剪贴板权限","unsupported":"当前浏览器不支持剪贴板或页面不是 HTTPS"}}},{"id":"adaptive-text","module":"/js/runtime/extensions/adaptive-text.js","scope":"region","when":{"selector":"[data-text-adaptive]"},"config":{"assets":{"colorJs":"/js/color.js","js":"/js/plugins/adaptive-text.js"}}},{"id":"swiper","module":"/js/runtime/extensions/swiper.js","scope":"region","when":{"selector":"#swiper-api"},"config":{"assets":{"localCss":"/css/plugins/swiper.css","js":"https://unpkg.com/swiper@10.3/swiper-bundle.min.js","css":"https://unpkg.com/swiper@10.3/swiper-bundle.min.css"}}}]}</script>
+<script data-stellar-script="core" type="module" src="/js/runtime/index.js?v=2.0.0&amp;runtime=1"></script>
+
+
+<!-- inject -->
+<style>.site-dock{bottom:4rem !important;}</style>
+
+<script data-stellar-script="core" defer="" src="/js/navigation-init.js?v=2.0.0"></script>
+</div>
+
+<script type="application/json" id="stellar-navigation-config">{"collection":"[\"post\",\"post\"]","url":"http://localhost:4000/posts/start-a-hexo-blog-on-android/","signature":"055c9250121b93463f2a7f4cd166318fc348313ccdf490efe45ebc8ccc861653"}</script></body></html>
